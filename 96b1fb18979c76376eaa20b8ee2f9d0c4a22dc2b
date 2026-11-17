@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9595cb5_bd37a152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 747
+      },
+      "writtenOn": "2026-11-17T13:50:55Z",
+      "side": 1,
+      "message": "Check my two comments",
+      "revId": "96b1fb18979c76376eaa20b8ee2f9d0c4a22dc2b",
+      "serverId": "270e2033-b340-4cff-9539-693957ebf0e7"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1549fd_daa650b2",
+        "filename": "zuul.d/_data_plane_adoption.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 747
+      },
+      "writtenOn": "2026-11-17T13:50:55Z",
+      "side": 1,
+      "message": "You need to remove it. It is no longer required after we merged https://review.rdoproject.org/r/c/rdo-jobs/+/59105",
+      "revId": "96b1fb18979c76376eaa20b8ee2f9d0c4a22dc2b",
+      "serverId": "270e2033-b340-4cff-9539-693957ebf0e7"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e3c472_458756a4",
+        "filename": "zuul.d/_data_plane_adoption.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 747
+      },
+      "writtenOn": "2026-11-17T13:50:55Z",
+      "side": 1,
+      "message": "Use yaml anchor pointing to adoption_extra_vars from adoption-standalone-to-crc-ceph and only merge with swift_conversion: true",
+      "revId": "96b1fb18979c76376eaa20b8ee2f9d0c4a22dc2b",
+      "serverId": "270e2033-b340-4cff-9539-693957ebf0e7"
+    }
+  ]
+}
