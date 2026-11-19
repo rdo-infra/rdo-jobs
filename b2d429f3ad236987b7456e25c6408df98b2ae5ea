@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3fc6bf_a8f319f7",
+        "filename": "playbooks/data_plane_adoption/deploy_standalone_run_repo_tests.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 786
+      },
+      "writtenOn": "2026-11-19T16:00:27Z",
+      "side": 1,
+      "message": "Only FYI:  after this, `vars.yaml` has proteccio_login_password / proteccio_hsm_tokens defined twice.  The \"BEGIN barbican HSM vars\" block above also writes them (from the PIN the playbook loads at the top). YAML last-wins and the staged block is appended last, so it works, but a one-line comment saying the staged block intentionally overrides the earlier one would save the next person some head-scratching.",
+      "range": {
+        "startLine": 549,
+        "startChar": 10,
+        "endLine": 552,
+        "endChar": 43
+      },
+      "revId": "b2d429f3ad236987b7456e25c6408df98b2ae5ea",
+      "serverId": "270e2033-b340-4cff-9539-693957ebf0e7"
+    }
+  ]
+}
