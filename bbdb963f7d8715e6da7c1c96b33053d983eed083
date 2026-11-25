@@ -16,6 +16,24 @@
       "message": "Ah i didn\u0027t realize the adoption_extra_vars *is* meant to be a string. That\u0027s very strange to me but i see it\u0027s already a pattern, not something introduced in this patch. +1 on the patch.",
       "revId": "bbdb963f7d8715e6da7c1c96b33053d983eed083",
       "serverId": "270e2033-b340-4cff-9539-693957ebf0e7"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ffc602_daa35aca",
+        "filename": "zuul.d/_data_plane_adoption.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 747
+      },
+      "writtenOn": "2026-11-25T13:23:01Z",
+      "side": 1,
+      "message": "Sorry, my bad. I wanted to point to the pattern you linked https://github.com/rdo-infra/rdo-jobs/blob/890f40b5da57e4b6551e4f06ef02f5e2e46935ea/zuul.d/standalone-jobs.yaml#L411-L417 \nLater I realize that this adoption_extra_vars is string. Let\u0027s leave this small repetition in here.",
+      "parentUuid": "3f108911_0a941c55",
+      "revId": "bbdb963f7d8715e6da7c1c96b33053d983eed083",
+      "serverId": "270e2033-b340-4cff-9539-693957ebf0e7"
     }
   ]
 }
