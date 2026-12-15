@@ -21,6 +21,8 @@
   with_items: "{{ registry_secrets | dict2items }}"
 
 - name: Registry login
+  collections:
+    - osp.edpm
   no_log: true
   vars:
     edpm_container_registry_logins: "{{ container_registry_logins }}"
