@@ -11,7 +11,7 @@
 
     - name: Install and setup repos for the openstack release
       ansible.builtin.include_role:
-        name: repo_setup
+        name: cifmw.general.repo_setup
       vars:
         cifmw_repo_setup_basedir: "{{ cifmw_basedir }}"
         cifmw_repo_setup_promotion: "{{ promote_source }}"
@@ -73,7 +73,7 @@
 
     - name: Build Containers
       ansible.builtin.include_role:
-        name: build_containers
+        name: cifmw.general.build_containers
       vars:
         cifmw_build_containers_openstack_release: "{{ openstack_release }}"
         cifmw_build_containers_image_tag: "{{ md5_value['content'] | b64decode | trim }}"

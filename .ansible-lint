@@ -15,7 +15,15 @@ verbosity: 1
 mock_roles:
   - ci-common-vars
   - cifmw_nfs
+  - cifmw.general.cifmw_nfs
   - cifmw_setup
+  - cifmw.general.cifmw_setup
+  - cifmw.general.cifmw_helpers
+  - cifmw.general.run_hook
+  - cifmw.general.validations
+  - cifmw.general.repo_setup
+  - cifmw.general.build_containers
+  - cifmw.general.copy_container
   - common
   - fetch-zuul-cloner-fork
   - mirror-info-fork

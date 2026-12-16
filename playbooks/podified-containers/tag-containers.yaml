@@ -6,10 +6,10 @@
         cifmw_project_dir: "{{ ansible_user_dir }}/{{ zuul.projects['github.com/openstack-k8s-operators/ci-framework'].src_dir }}"
         included_file: "{{ cifmw_project_dir }}/group_vars/all.yml"
       ansible.builtin.include_role:
-        name: cifmw_helpers
+        name: cifmw.general.cifmw_helpers
         tasks_from: include_file.yml
 
     - name: Tag containers with human readable tag
       ansible.builtin.include_role:
-        name: build_containers
+        name: cifmw.general.build_containers
         tasks_from: "tag.yml"

@@ -16,7 +16,7 @@
       vars:
         provided_file: "{{ bootstrap_common_vars }}"
       ansible.builtin.include_role:
-        name: cifmw_helpers
+        name: cifmw.general.cifmw_helpers
         tasks_from: var_file.yml
 
     - name: Include vars from cifmw_extras
@@ -28,7 +28,7 @@
 
     - name: Run bootstrap
       ansible.builtin.import_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: bootstrap.yml
 
     - name: Dump parameters to a file to pass them easily to cifmw playbooks
@@ -40,14 +40,14 @@
       vars:
         provided_file: "{{ cifmw_parameters_file }}"
       ansible.builtin.include_role:
-        name: cifmw_helpers
+        name: cifmw.general.cifmw_helpers
         tasks_from: var_file.yml
 
     - name: Run pre_infra hooks
       vars:
         step: pre_infra
       ansible.builtin.import_role:
-        name: run_hook
+        name: cifmw.general.run_hook
       tags:
         - infra
 
@@ -65,7 +65,7 @@
       vars:
         step: pre_infra
       ansible.builtin.import_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: host_virtualization.yml
       tags:
         - infra
@@ -77,7 +77,7 @@
       vars:
         step: pre_infra
       ansible.builtin.import_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: infra.yml
       tags:
         - infra
@@ -121,7 +121,7 @@
 
     - name: Deploy EDPM
       ansible.builtin.import_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: deploy_edpm.yml
       tags:
         - edpm
@@ -145,7 +145,7 @@
         storage_network_range: 172.18.0.0/24
         storage_mgmt_network_range: 172.20.0.0/24
       ansible.builtin.import_role:
-        name: run_hook
+        name: cifmw.general.run_hook
 
 - name: Continue HCI deploy, deploy architecture and validate workflow
   hosts: "{{ cifmw_target_host | default('localhost') }}"
@@ -153,7 +153,7 @@
   tasks:
     - name: Continue HCI deploy
       ansible.builtin.import_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: hci_deploy.yml
       tags:
         - edpm
@@ -163,19 +163,19 @@
       vars:
         step: pre_deploy
       ansible.builtin.import_role:
-        name: run_hook
+        name: cifmw.general.run_hook
 
     - name: Run cifmw_setup deploy_architecture
       when: cifmw_architecture_scenario is defined
       ansible.builtin.import_role:
-        name: cifmw_setup
+        name: cifmw.general.cifmw_setup
         tasks_from: deploy_architecture.yml
       tags:
         - edpm
 
     - name: Run validations
       ansible.builtin.include_role:
-        name: validations
+        name: cifmw.general.validations
       when: cifmw_execute_validations | default(false) | bool
 
     - name: Copy kubeconfig to .kube folder where oc expects it

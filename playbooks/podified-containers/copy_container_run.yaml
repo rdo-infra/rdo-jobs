@@ -9,7 +9,7 @@
             tasks:
               - name: Install copy_containers
                 ansible.builtin.include_role:
-                  name: copy_container
+                  name: cifmw.general.copy_container
                   tasks_from: main
                 vars:
                   enable_cron: false
