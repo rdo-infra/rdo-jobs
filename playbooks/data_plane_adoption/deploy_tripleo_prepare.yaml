@@ -364,6 +364,17 @@
         state: latest
       loop: "{{ groups['rh-subscription'] }}"
 
+    - name: Workaround ceph-common
+      # Required to avoid https://redhat.atlassian.net/browse/OSPCIX-843
+      become: true
+      delegate_to: "{{ item }}"
+      when: item != 'undercloud'
+      ansible.builtin.dnf:
+        name:
+          - ceph-common
+        state: present
+      loop: "{{ groups['rh-subscription'] }}"
+
     - name: Disable OSP17.1 repos before running OSP 18 setup and adoption
       delegate_to: "{{ item }}"
       become: true
