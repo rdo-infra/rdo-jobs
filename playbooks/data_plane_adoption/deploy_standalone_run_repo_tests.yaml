@@ -500,6 +500,15 @@
         name: sos
         state: latest
 
+    - name: Workaround ceph-common
+      # Required to avoid https://redhat.atlassian.net/browse/OSPCIX-843
+      become: true
+      delegate_to: standalone
+      ansible.builtin.dnf:
+        name:
+          - ceph-common
+        state: present
+
     - name: Call test role before adoption tests
       become: true
       delegate_to: standalone
